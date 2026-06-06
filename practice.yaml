@@ -1,25 +1,15 @@
-name: 1.0$(Rev:.r)
-
-# simplified trigger (implied branch)
-trigger:
-
-- main
-
-# equivalents trigger
-# trigger:
-#  branches:
-#    include:
-#    - main
-
-variables:
-  name: John
-
-pool:
-  vmImage: ubuntu-latest
-
 jobs:
-
-- job: helloworld
-  steps:
-    - checkout: self
-    - script: echo "Hello, $(name)"
+  # Track deployments on the environment.
+  - deployment: DeployWeb
+    displayName: deploy Web App
+    pool:
+      vmImage: 'ubuntu-latest'
+    # Creates an environment if it doesn't exist.
+    environment: 'smarthotel-dev'
+    strategy:
+      # Default deployment strategy, more coming...
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+            - script: echo my first deployment
